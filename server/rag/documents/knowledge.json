@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rbi-liability-circular",
+    "source": "Reserve Bank of India (RBI)",
+    "title": "Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions",
+    "reference": "RBI/2017-18/15 DBR.No.Leg.BC.78/09.07.005/2017-18",
+    "date": "06 July 2017",
+    "officialUrl": "https://www.rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=11040",
+    "topics": ["unauthorized transactions", "bank liability", "zero liability", "fraud reporting window", "compensation"],
+    "content": "A customer has Zero Liability when the unauthorized transaction occurs due to contributory fraud/negligence/deficiency on the part of the bank, or third-party breach where the deficiency lies neither with the bank nor with the customer, but lies elsewhere in the system, and the customer notifies the bank within THREE working days of receiving the SMS/email alert from the bank. If reported between 4 to 7 working days, maximum liability is limited (₹5,000 to ₹25,000 depending on account type). If reported after 7 working days, liability is determined by bank policy approved by board."
+  },
+  {
+    "id": "rbi-kehta-hai-otp-pin",
+    "source": "Reserve Bank of India (RBI)",
+    "title": "RBI Kehta Hai – Safe Digital Banking and Confidentiality of Credentials",
+    "reference": "RBI Public Awareness Campaign",
+    "date": "15 March 2023",
+    "officialUrl": "https://rbikehtahai.rbi.org.in/",
+    "topics": ["OTP safety", "UPI PIN", "passwords", "CVV", "KYC update fraud"],
+    "content": "Banks, RBI, or government agencies NEVER ask for your OTP, UPI PIN, CVV, Net Banking Password, or ATM Card PIN under any circumstances. Never share financial credentials over phone calls, SMS, WhatsApp, or email. Do not click on unverified links claiming your bank account or SIM card will be blocked unless you complete immediate KYC."
+  },
+  {
+    "id": "rbi-digital-lending",
+    "source": "Reserve Bank of India (RBI)",
+    "title": "Guidelines on Digital Lending and Unregulated Loan Apps",
+    "reference": "RBI/2022-23/111 DOR.CRE.REC.66/21.07.001/2022-23",
+    "date": "02 September 2022",
+    "officialUrl": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382",
+    "topics": ["digital lending", "fake loan apps", "instant loans", "harassment", "RE verification"],
+    "content": "All loan disbursals and repayments must be executed only between the bank account of the borrower and the regulated entity (RE - Bank or NBFC), without any pass-through or pool account of any third party or Lending Service Provider (LSP). Borrowers must verify if the digital lending app is affiliated with an RBI-registered NBFC or Bank before sharing documents, contacts, or gallery access. Unregistered apps offering instant loans without credit checks often indulge in extortion and illegal data harvesting."
+  },
+  {
+    "id": "npci-upi-pin-rule",
+    "source": "National Payments Corporation of India (NPCI)",
+    "title": "UPI Safety Rule – Entering UPI PIN is ONLY for Debiting Money",
+    "reference": "NPCI UPI Safety Directive",
+    "date": "10 January 2024",
+    "officialUrl": "https://www.npci.org.in/",
+    "topics": ["UPI", "UPI PIN", "receiving money", "collect request", "refund scam", "cashback scam"],
+    "content": "Golden Rule of UPI: You need to enter your UPI PIN ONLY when SENDING (debiting) money from your account. You NEVER need to enter your UPI PIN, scan a QR code, or accept a collect request to RECEIVE money, lottery prizes, OLX sale payments, or refunds. If anyone tells you 'Enter PIN to receive ₹5,000 cashback or refund', it is 100% a fraud attempt."
+  },
+  {
+    "id": "npci-qr-code-safety",
+    "source": "National Payments Corporation of India (NPCI)",
+    "title": "QR Code Scanning Awareness in UPI",
+    "reference": "NPCI Public Advisory",
+    "date": "22 August 2023",
+    "officialUrl": "https://www.npci.org.in/",
+    "topics": ["QR codes", "scan to pay", "marketplace fraud", "OLX scam"],
+    "content": "Scanning a QR code is exclusively used to pay money to a merchant or individual. Scanning a QR code can NEVER deposit or credit money into your bank account. Scammers posing as buyers on marketplaces (OLX, Facebook Marketplace) send QR codes claiming 'Scan this to receive buyer payment'; scanning it and entering your PIN will instantly deduct money from your account."
+  },
+  {
+    "id": "sebi-unregistered-advisers",
+    "source": "Securities and Exchange Board of India (SEBI)",
+    "title": "Advisory Against Dealing with Unregistered Investment Advisers & Guaranteed Return Schemes",
+    "reference": "SEBI/PR/No.18/2023",
+    "date": "18 May 2023",
+    "officialUrl": "https://www.sebi.gov.in/",
+    "topics": ["stock tips", "telegram fraud", "guaranteed returns", "investment scams", "SEBI registration"],
+    "content": "Investors are cautioned against dealing with any entity offering guaranteed stock market returns, assured monthly profits, or advisory tips on WhatsApp, Telegram, YouTube, or Instagram without holding a valid SEBI registration number. Legitimate investment advisors cannot legally guarantee returns. Always verify an advisor's SEBI registration number on www.sebi.gov.in before investing or subscribing to tips."
+  },
+  {
+    "id": "sebi-dabba-trading",
+    "source": "Securities and Exchange Board of India (SEBI)",
+    "title": "Public Caution Notice on Illegal Dabba Trading / Unauthorised Trading Platforms",
+    "reference": "SEBI Investor Awareness Advisory",
+    "date": "12 October 2023",
+    "officialUrl": "https://investor.sebi.gov.in/",
+    "topics": ["dabba trading", "illegal trading", "off-market trading", "virtual currency scams"],
+    "content": "Dabba trading (illegal, off-exchange commodity or stock contract trading) is a criminal offense under Section 23(1) of the Securities Contracts (Regulation) Act, 1956. Investors participating in unauthorized platforms or apps facilitating off-market trades have zero regulatory recourse, dispute resolution, or investor protection under SEBI or stock exchanges if money is stolen."
+  },
+  {
+    "id": "mha-i4c-helpline-1930",
+    "source": "Ministry of Home Affairs (MHA) & I4C",
+    "title": "Citizen Financial Cyber Fraud Reporting and Management System (CFCFRMS) & Helpline 1930",
+    "reference": "I4C / MHA Cyber Safety Circular",
+    "date": "04 January 2024",
+    "officialUrl": "https://cybercrime.gov.in/",
+    "topics": ["1930", "helpline", "golden hour", "recovery", "cybercrime reporting", "freezing funds"],
+    "content": "If you are a victim of financial cyber fraud, immediately dial 1930 (National Cybercrime Helpline, formerly 155260) or register a complaint at https://cybercrime.gov.in/. The CFCFRMS system connects banks, payment gateways, and police in real time to freeze the stolen funds along the transaction chain before scammers withdraw it at ATMs. Reporting within the 'Golden Hour' (first 2-3 hours) drastically increases the chance of putting a lien on the stolen funds."
+  },
+  {
+    "id": "cert-in-remote-access-scam",
+    "source": "Indian Computer Emergency Response Team (CERT-In)",
+    "title": "Advisory on Fraud Involving Remote Access Applications (AnyDesk, QuickSupport, TeamViewer, RustDesk)",
+    "reference": "CERT-In Advisory CIAD-2023-0042",
+    "date": "14 November 2023",
+    "officialUrl": "https://www.cert-in.org.in/",
+    "topics": ["remote access", "AnyDesk", "TeamViewer", "screen sharing", "app permissions", "banking OTP"],
+    "content": "Cybercriminals pose as customer care executives of banks, telecom providers, or electricity boards and trick victims into downloading remote access apps (such as AnyDesk, TeamViewer QuickSupport, RustDesk). Once installed and the 9-digit session code is shared, the fraudster gains complete view and control of the victim's smartphone screen, enabling them to capture OTPs and execute unauthorized funds transfers. Never install remote access tools on instructions from an unknown caller."
+  },
+  {
+    "id": "mha-apk-whatsapp-scam",
+    "source": "Indian Cybercrime Coordination Centre (I4C)",
+    "title": "Warning on Malicious APK Files Distributed via WhatsApp and SMS",
+    "reference": "I4C Public Caution Bulletin",
+    "date": "08 February 2024",
+    "officialUrl": "https://cybercrime.gov.in/",
+    "topics": ["malicious APK", "sideloading", "wedding card apk", "challan apk", "sms forwarding"],
+    "content": "Fraudsters circulate malicious Android package files (.apk) disguised as wedding cards, traffic e-challans, PM schemes, or electricity bill updates over WhatsApp and SMS. When clicked, these APKs sideload spyware that steals contacts, reads incoming SMS (including OTPs), and forwards banking alerts to criminal servers. Never install APK files received through messaging apps or unverified websites."
+  }
+]
