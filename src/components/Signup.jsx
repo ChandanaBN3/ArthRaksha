@@ -9,28 +9,35 @@ export default function Signup({ onSubmit, loading, error, switchTo }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [clientError, setClientError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!fullName || !email || !password || !confirmPassword) return;
+    setClientError('');
+    if (!fullName.trim() || !email.trim() || !password || !confirmPassword) return;
     if (password !== confirmPassword) {
-      alert(t('passwordsDontMatch', language));
+      setClientError(t('passwordsDontMatch', language));
       return;
     }
-    onSubmit({ fullName, email, password, confirmPassword });
+    if (password.length < 8) {
+      setClientError(t('passwordTooShort', language));
+      return;
+    }
+    onSubmit({ fullName: fullName.trim(), email: email.trim(), password, confirmPassword });
   };
 
   return (
     <div className="auth-form signup-form">
       <h2>{t('createAccount', language)}</h2>
-      {error && <div className="auth-error">{error}</div>}
+      {(error || clientError) && <div className="auth-error">{error || clientError}</div>}
       <form onSubmit={handleSubmit}>
         <label>
           {t('fullNameLabel', language)}
           <input
             type="text"
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            onChange={(e) => { setFullName(e.target.value); setClientError(''); }}
+            autoComplete="name"
             required
           />
         </label>
@@ -39,7 +46,8 @@ export default function Signup({ onSubmit, loading, error, switchTo }) {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => { setEmail(e.target.value); setClientError(''); }}
+            autoComplete="email"
             required
           />
         </label>

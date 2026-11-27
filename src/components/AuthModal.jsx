@@ -6,11 +6,21 @@ import Login from './Login.jsx';
 import Signup from './Signup.jsx';
 import Profile from './Profile.jsx';
 
-export default function AuthModal({ user, setUser, onClose }) {
+export default function AuthModal({ user, setUser, onClose, initialMode = 'login', toast }) {
   const { language } = useLanguage();
-  const [mode, setMode] = useState(user ? 'profile' : 'login'); // 'login' | 'signup' | 'profile'
+  const [mode, setMode] = useState(user ? (initialMode || 'profile') : (initialMode === 'profile' ? 'login' : initialMode));
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (user && initialMode === 'profile') {
+      setMode('profile');
+    } else if (!user && initialMode === 'profile') {
+      setMode('login');
+    } else if (initialMode) {
+      setMode(initialMode);
+    }
+  }, [initialMode, user]);
 
   // Switch between login and signup when not authenticated
   const switchTo = (newMode) => {
@@ -23,10 +33,10 @@ export default function AuthModal({ user, setUser, onClose }) {
     setError('');
     try {
       const res = await api.authLogin(data);
-      // res contains userId and role
-      const me = await api.authMe();
-      setUser(me.user);
-      setMode('profile');
+      const userData = res.user || (await api.authMe()).user;
+      setUser(userData);
+      if (toast) toast(t('loginSuccess', language));
+      onClose();
     } catch (e) {
       setError(e.message || t('loginFailed', language));
     } finally {
@@ -38,10 +48,11 @@ export default function AuthModal({ user, setUser, onClose }) {
     setLoading(true);
     setError('');
     try {
-      await api.authRegister(data);
-      const me = await api.authMe();
-      setUser(me.user);
-      setMode('profile');
+      const res = await api.authRegister(data);
+      const userData = res.user || (await api.authMe()).user;
+      setUser(userData);
+      if (toast) toast(t('loginSuccess', language));
+      onClose();
     } catch (e) {
       setError(e.message || t('registrationFailed', language));
     } finally {
@@ -54,9 +65,11 @@ export default function AuthModal({ user, setUser, onClose }) {
     try {
       await api.authLogout();
       setUser(null);
-      setMode('login');
+      if (toast) toast(t('logoutSuccess', language));
+      onClose();
     } catch (e) {
       console.warn('Logout error', e);
+      setError(e.message || t('logoutFailed', language));
     } finally {
       setLoading(false);
     }

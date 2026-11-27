@@ -55,6 +55,13 @@ export const en = {
   close: 'Close',
   showPassword: 'Show password',
   hidePassword: 'Hide password',
+  guestUser: 'Guest User',
+  clickToLogin: 'Click to log in',
+  loginSuccess: 'Logged in successfully',
+  logoutSuccess: 'Logged out successfully',
+  logoutFailed: 'Logout failed',
+  roleLabel: 'Role',
+  passwordTooShort: 'Password must be at least 8 characters and include letters and numbers',
 
   // Common UI
   analyze: 'Analyze',

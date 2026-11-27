@@ -6,7 +6,7 @@ import AuthModal from './components/AuthModal.jsx'
 import {
   Activity, Bell, Bot, CheckCircle2, ChevronDown, ChevronRight,
   CircleHelp, Fingerprint, IndianRupee, LayoutDashboard, LifeBuoy,
-  Menu, Shield, ShieldCheck, Wallet, X
+  LogOut, Menu, Shield, ShieldCheck, Wallet, X
 } from 'lucide-react'
 
 import DashboardTab from './components/DashboardTab.jsx'
@@ -49,18 +49,43 @@ export default function App() {
   const { language, setLanguage, LANGUAGES } = useLanguage();
   const [user, setUser] = useState(null);
   const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'signup' | 'profile'
 
   // Load current user on mount
   useEffect(() => {
     api.authMe().then((res) => {
-      setUser(res.user);
+      if (res && res.authenticated && res.user) {
+        setUser(res.user);
+      } else if (res && res.user) {
+        setUser(res.user);
+      } else {
+        setUser(null);
+      }
     }).catch(() => {
       setUser(null);
     });
   }, []);
 
-  const openAuth = () => setAuthOpen(true);
+  const openAuth = (mode = null) => {
+    if (mode) {
+      setAuthMode(mode);
+    } else {
+      setAuthMode(user ? 'profile' : 'login');
+    }
+    setAuthOpen(true);
+  };
   const closeAuth = () => setAuthOpen(false);
+
+  const handleDirectLogout = async () => {
+    try {
+      await api.authLogout();
+      setUser(null);
+      toast(t('logoutSuccess', language));
+    } catch (err) {
+      console.warn('Direct logout error:', err);
+      toast(t('logoutFailed', language));
+    }
+  };
 
   const [active, setActive] = useState('dashboard')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -132,22 +157,45 @@ export default function App() {
               {t('askAiAssistant', language)} <ChevronRight size={14}/>
             </button>
           </div>
-          <div className="profile-row" onClick={openAuth} role="button" tabIndex={0}>
-            <div className="profile-avatar">{user ? (user.full_name?.[0]?.toUpperCase() || 'U') : 'C'}</div>
+          <div
+            className="profile-row"
+            onClick={() => openAuth(user ? 'profile' : 'login')}
+            role="button"
+            tabIndex={0}
+            aria-label={user ? (user.full_name || user.fullName) : t('guestUser', language)}
+          >
+            <div className="profile-avatar">
+              {user ? (user.full_name?.[0]?.toUpperCase() || user.fullName?.[0]?.toUpperCase() || 'U') : 'AR'}
+            </div>
             <div className="profile-copy">
-  {user ? (
-    <>
-      <strong>{user.full_name || user.fullName}</strong>
-      <span>{user.email}</span>
-    </>
-  ) : (
-    <>
-      <strong>{t('collegeDesignProject', language)}</strong>
-      <span>{t('demoUserAccount', language)}</span>
-    </>
-  )}
-</div>
-<ChevronDown size={15}/>
+              {user ? (
+                <>
+                  <strong title={user.full_name || user.fullName}>{user.full_name || user.fullName}</strong>
+                  <span title={user.email}>{user.email}</span>
+                </>
+              ) : (
+                <>
+                  <strong>{t('guestUser', language)}</strong>
+                  <span>{t('clickToLogin', language)}</span>
+                </>
+              )}
+            </div>
+            {user ? (
+              <button
+                type="button"
+                className="profile-logout-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDirectLogout();
+                }}
+                title={t('logout', language)}
+                aria-label={t('logout', language)}
+              >
+                <LogOut size={15}/>
+              </button>
+            ) : (
+              <ChevronRight size={15} className="muted-icon"/>
+            )}
           </div>
         </div>
       </aside>
@@ -202,7 +250,32 @@ export default function App() {
                 </option>
               ))}
             </select>
-            <div className="top-avatar" onClick={openAuth}>AR</div>
+            {user ? (
+              <button
+                type="button"
+                className="top-account-btn"
+                onClick={() => openAuth('profile')}
+                title={user.full_name || user.fullName}
+                aria-label={t('account', language)}
+              >
+                <span className="top-avatar">
+                  {user.full_name?.[0]?.toUpperCase() || user.fullName?.[0]?.toUpperCase() || 'U'}
+                </span>
+                <span className="top-user-name">
+                  {user.full_name || user.fullName}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="top-login-btn"
+                onClick={() => openAuth('login')}
+                aria-label={t('login', language)}
+              >
+                <span className="top-avatar top-avatar-guest">AR</span>
+                <span className="top-login-text">{t('login', language)}</span>
+              </button>
+            )}
           </div>
         </header>
 
@@ -223,8 +296,15 @@ export default function App() {
         </footer>
       </main>
 
-
-      {authOpen && <AuthModal user={user} setUser={setUser} onClose={closeAuth} />}
+      {authOpen && (
+        <AuthModal
+          user={user}
+          setUser={setUser}
+          initialMode={authMode}
+          onClose={closeAuth}
+          toast={toast}
+        />
+      )}
     </div>
   );
 }

@@ -55,6 +55,13 @@ export const kn = {
   close: 'ಮುಚ್ಚಿ',
   showPassword: 'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ',
   hidePassword: 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ',
+  guestUser: 'ಅತಿಥಿ ಬಳಕೆದಾರ',
+  clickToLogin: 'ಲಾಗಿನ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ',
+  loginSuccess: 'ಯಶಸ್ವಿಯಾಗಿ ಲಾಗಿನ್ ಆಗಿದೆ',
+  logoutSuccess: 'ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ',
+  logoutFailed: 'ಲಾಗ್ ಔಟ್ ವಿಫಲವಾಗಿದೆ',
+  roleLabel: 'ಪಾತ್ರ',
+  passwordTooShort: 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳಾಗಿರಬೇಕು ಮತ್ತು ಅಕ್ಷರಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಹೊಂದಿರಬೇಕು',
 
   // Common UI
   analyze: 'ವಿಶ್ಲೇಷಿಸಿ',

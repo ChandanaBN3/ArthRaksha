@@ -3,18 +3,60 @@ const API_BASE = '/api';
 async function request(path, options = {}) {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers || {})
       },
       ...options
     });
-    const json = await res.json();
-    if (!res.ok) {
-      throw new Error(json.error || `Request failed with status ${res.status}`);
+
+    // Safely parse JSON or text response without throwing on empty or non-JSON input
+    let json = null;
+    let rawText = '';
+    const contentType = res.headers.get('content-type') || '';
+
+    try {
+      if (contentType.includes('application/json')) {
+        json = await res.json();
+      } else {
+        rawText = await res.text();
+        if (rawText && rawText.trim().startsWith('{')) {
+          try {
+            json = JSON.parse(rawText);
+          } catch {
+            json = null;
+          }
+        }
+      }
+    } catch {
+      try {
+        rawText = await res.text();
+      } catch {
+        rawText = '';
+      }
+      json = null;
     }
-    return json.data !== undefined ? json.data : json;
+
+    if (!res.ok) {
+      const errorMessage = json?.error || json?.message || rawText || `Request failed with status ${res.status}`;
+      const err = new Error(errorMessage);
+      err.status = res.status;
+      err.data = json;
+      throw err;
+    }
+
+    if (json !== null) {
+      return json.data !== undefined ? json.data : json;
+    }
+    return rawText ? { text: rawText } : { success: true };
   } catch (err) {
+    // Handle expected unauthenticated state for /auth/me by returning a neutral response instead of throwing
+    const isUnauthMe = path === '/auth/me' && (err.status === 401 || err.message === 'Not authenticated');
+    if (isUnauthMe) {
+      return { success: true, authenticated: false, user: null };
+    }
+    // For other errors, log a warning and rethrow
     console.warn(`API call failed for ${path}:`, err.message);
     throw err;
   }

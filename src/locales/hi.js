@@ -55,6 +55,13 @@ export const hi = {
   close: 'बंद करें',
   showPassword: 'पासवर्ड दिखाएं',
   hidePassword: 'पासवर्ड छुपाएं',
+  guestUser: 'अतिथि उपयोगकर्ता',
+  clickToLogin: 'लॉग इन करने के लिए क्लिक करें',
+  loginSuccess: 'सफलतापूर्वक लॉग इन किया गया',
+  logoutSuccess: 'सफलतापूर्वक लॉग आउट किया गया',
+  logoutFailed: 'लॉग आउट विफल रहा',
+  roleLabel: 'भूमिका',
+  passwordTooShort: 'पासवर्ड कम से कम 8 वर्णों का होना चाहिए और इसमें अक्षर और संख्याएं शामिल होनी चाहिए',
 
   // Common UI
   analyze: 'विश्लेषण करें',

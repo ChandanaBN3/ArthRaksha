@@ -55,6 +55,13 @@ export const te = {
   close: 'మూసివేయి',
   showPassword: 'పాస్‌వర్డ్ చూపించు',
   hidePassword: 'పాస్‌వర్డ్ దాచు',
+  guestUser: 'అతిథి వినియోగదారు',
+  clickToLogin: 'లాగిన్ చేయడానికి క్లిక్ చేయండి',
+  loginSuccess: 'విజయవంతంగా లాగిన్ అయ్యారు',
+  logoutSuccess: 'విజయవంతంగా లాగ్ అవుట్ అయ్యారు',
+  logoutFailed: 'లాగ్ అవుట్ విఫలమైంది',
+  roleLabel: 'పాత్ర',
+  passwordTooShort: 'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి మరియు అక్షరాలు మరియు సంఖ్యలను కలిగి ఉండాలి',
 
   // Common UI
   analyze: 'విశ్లేషించండి',

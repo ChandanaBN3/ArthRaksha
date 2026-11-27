@@ -10,10 +10,10 @@ export default function Login({ onSubmit, loading, error, switchTo }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!email || !password) {
-      return; // simple client validation; error will be shown from server
+    if (!email.trim() || !password) {
+      return;
     }
-    onSubmit({ email, password });
+    onSubmit({ email: email.trim(), password });
   };
 
   return (
@@ -27,6 +27,7 @@ export default function Login({ onSubmit, loading, error, switchTo }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
             required
           />
         </label>
@@ -37,6 +38,7 @@ export default function Login({ onSubmit, loading, error, switchTo }) {
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
               required
             />
             <button

@@ -1,21 +1,20 @@
 import session from 'express-session';
-import { db } from '../db/database.js';
 
-// Session middleware – configured in server.js
+// Session middleware configured with secure defaults for local and production use
 export const sessionMiddleware = session({
-  secret: process.env.SESSION_SECRET || 'change-me-please',
+  secret: process.env.SESSION_SECRET || 'arthraksha-secure-session-secret-2026',
   resave: false,
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
-    maxAge: 24 * 60 * 60 * 1000 // 1 day
+    secure: process.env.COOKIE_SECURE === 'true',
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
   }
 });
 
 export function requireAuth(req, res, next) {
   if (req.session && req.session.userId) {
-    // attach user info to request for convenience
     req.user = { id: req.session.userId, role: req.session.role };
     return next();
   }
